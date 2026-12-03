@@ -19,41 +19,6 @@
     behaviors {
         #include "macros.dtsi"
     #include "version.dtsi"
-
-        // Homerow mods. Position lists (adv360 key positions, row-major):
-        //   LEFT  hand+thumbs: 0-6 14-20 28-36 46-52 60-67
-        //   RIGHT hand+thumbs: 7-13 21-27 37-45 53-59 68-75
-        // A mod only fires when the OTHER hand's keys interrupt it, so same-hand rolls always type letters.
-
-        // Left hand (A S D F): same flavor as the right hand. A mod only fires if an opposite-hand key is pressed
-        // within tapping-term; holding A/S/D/F alone repeats the letter.
-        hml: homerow_mods_left {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HOMEROW_MODS_LEFT";
-            #binding-cells = <2>;
-            bindings = <&kp>, <&kp>;
-            flavor = "tap-unless-interrupted";
-            tapping-term-ms = <220>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <250>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <7 8 9 10 11 12 13 21 22 23 24 25 26 27 37 38 39 40 41 42 43 44 45 53 54 55 56 57 58 59 68 69 70 71 72 73 74 75>;
-        };
-
-        // Right hand (J K L ;): tap-unless-interrupted = becomes a modifier ONLY if an opposite-hand key is pressed
-        // within tapping-term. Holding J/K/L alone never turns into a modifier, so it keeps repeating (vim hjkl).
-        hmr: homerow_mods_right {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HOMEROW_MODS_RIGHT";
-            #binding-cells = <2>;
-            bindings = <&kp>, <&kp>;
-            flavor = "tap-unless-interrupted";
-            tapping-term-ms = <220>;
-            quick-tap-ms = <175>;
-            require-prior-idle-ms = <250>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <0 1 2 3 4 5 6 14 15 16 17 18 19 20 28 29 30 31 32 33 34 35 36 46 47 48 49 50 51 52 60 61 62 63 64 65 66 67>;
-        };
     };
 
     keymap {
@@ -63,7 +28,7 @@
             bindings = <
 &kp EQUAL  &kp N1       &kp N2          &kp N3          &kp N4            &kp N5  &tog 1                                                                &mo 3           &kp N6  &kp N7        &kp N8           &kp N9      &kp N0          &kp MINUS
 &kp TAB    &kp Q        &kp W           &kp E           &kp R             &kp T   &kp LS(LC(F1))                                                        &kp LS(LC(F3))  &kp Y   &kp U         &kp I            &kp O       &kp P           &kp BSLH
-&kp ESC    &hml LCTRL A  &hml LEFT_ALT S  &hml LEFT_GUI D  &hml LEFT_SHIFT F  &kp G   &kp LS(LC(F2))  &kp LCTRL  &kp LALT         &kp RG(RC(Q))  &kp F1     &mo 4           &kp H   &hmr RSHIFT J  &hmr RIGHT_GUI K  &hmr RALT L  &hmr RCTRL SEMI  &kp SQT
+&kp ESC    &kp A  &kp S  &kp D  &kp F  &kp G   &kp LS(LC(F2))  &kp LCTRL  &kp LALT         &kp RG(RC(Q))  &kp F1     &mo 4           &kp H   &kp J  &kp K  &kp L  &kp SEMI  &kp SQT
 &kp LSHFT  &kp Z        &kp X           &kp C           &kp V             &kp B                              &kp LS(F11)      &kp RG(V)                                 &kp N   &kp M         &kp COMMA        &kp DOT     &kp FSLH        &kp RSHFT
 &mo 2      &kp GRAVE    &kp CAPSLOCK    &kp LEFT        &kp RIGHT                 &kp SPACE       &kp LGUI   &kp LS(F10)      &kp RG(C)      &kp ENTER  &kp BSPC                &kp UP        &kp DOWN         &kp LBKT    &kp RBKT        &mo 2
             >;
@@ -84,7 +49,7 @@
 &kp F1  &kp F2         &kp F3      &kp F4  &kp F5      &kp F6                 &tog 1                                                            &mo 3             &kp F7             &kp F8             &kp F9  &kp F10            &kp F11  &kp F12
 &trans  &trans         &trans      &trans  &kp LS(F6)  &kp LS(LG(T))          &none                                                             &none             &trans             &trans             &trans  &kp LA(LC(O))      &trans   &trans
 &trans  &kp LG(RS(A))  &kp LS(F9)  &trans  &trans      &trans                 &none              &trans  &kp C_MUTE             &trans  &trans  &none             &kp LA(LC(LS(H)))  &kp LS(LC(LA(J)))  &none   &kp LC(LS(LA(L)))  &trans   &trans
-&trans  &trans         &trans      &trans  &trans      &hml LS(LG(F8)) LG(F8)                             &kp C_VOLUME_UP        &none                             &trans             &trans             &trans  &trans             &trans   &trans
+&trans  &trans         &trans      &trans  &trans      &kp LG(F8)                             &kp C_VOLUME_UP        &none                             &trans             &trans             &trans  &trans             &trans   &trans
 &trans  &trans         &trans      &trans  &trans                             &kp LA(LC(ENTER))  &trans  &kp C_VOLUME_DOWN      &none   &trans  &kp C_PLAY_PAUSE                     &trans             &trans  &trans             &trans   &trans
             >;
         };
