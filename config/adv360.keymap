@@ -25,14 +25,15 @@
         //   RIGHT hand+thumbs: 7-13 21-27 37-45 53-59 68-75
         // A mod only fires when the OTHER hand's keys interrupt it, so same-hand rolls always type letters.
 
-        // Left hand (A S D F): balanced = hold after tapping-term, or when an opposite-hand key is tapped meanwhile.
+        // Left hand (A S D F): same flavor as the right hand. A mod only fires if an opposite-hand key is pressed
+        // within tapping-term; holding A/S/D/F alone repeats the letter.
         hml: homerow_mods_left {
             compatible = "zmk,behavior-hold-tap";
             label = "HOMEROW_MODS_LEFT";
             #binding-cells = <2>;
             bindings = <&kp>, <&kp>;
-            flavor = "balanced";
-            tapping-term-ms = <280>;
+            flavor = "tap-unless-interrupted";
+            tapping-term-ms = <220>;
             quick-tap-ms = <175>;
             require-prior-idle-ms = <250>;
             hold-trigger-on-release;
