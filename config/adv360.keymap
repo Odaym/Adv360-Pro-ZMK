@@ -19,6 +19,18 @@
     behaviors {
         #include "macros.dtsi"
     #include "version.dtsi"
+
+        // Homerow mods: hold-only. tap-preferred = a key becomes a modifier ONLY if held past tapping-term-ms;
+        // pressing other keys while it is down never triggers the modifier. Quick taps/rolls always type the letter.
+        hm: homerow_mods {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HOMEROW_MODS";
+            #binding-cells = <2>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <120>;
+        };
     };
 
     keymap {
@@ -28,7 +40,7 @@
             bindings = <
 &kp EQUAL  &kp N1       &kp N2          &kp N3          &kp N4            &kp N5  &tog 1                                                                &mo 3           &kp N6  &kp N7        &kp N8           &kp N9      &kp N0          &kp MINUS
 &kp TAB    &kp Q        &kp W           &kp E           &kp R             &kp T   &kp LS(LC(F1))                                                        &kp LS(LC(F3))  &kp Y   &kp U         &kp I            &kp O       &kp P           &kp BSLH
-&kp ESC    &kp A  &kp S  &kp D  &kp F  &kp G   &kp LS(LC(F2))  &kp LCTRL  &kp LALT         &kp RG(RC(Q))  &kp F1     &mo 4           &kp H   &kp J  &kp K  &kp L  &kp SEMI  &kp SQT
+&kp ESC    &hm LCTRL A  &hm LEFT_ALT S  &hm LEFT_GUI D  &hm LEFT_SHIFT F  &kp G   &kp LS(LC(F2))  &kp LCTRL  &kp LALT         &kp RG(RC(Q))  &kp F1     &mo 4           &kp H   &hm RSHIFT J  &hm RIGHT_GUI K  &hm RALT L  &hm RCTRL SEMI  &kp SQT
 &kp LSHFT  &kp Z        &kp X           &kp C           &kp V             &kp B                              &kp LS(F11)      &kp RG(V)                                 &kp N   &kp M         &kp COMMA        &kp DOT     &kp FSLH        &kp RSHFT
 &mo 2      &kp GRAVE    &kp CAPSLOCK    &kp LEFT        &kp RIGHT                 &kp SPACE       &kp LGUI   &kp LS(F10)      &kp RG(C)      &kp ENTER  &kp BSPC                &kp UP        &kp DOWN         &kp LBKT    &kp RBKT        &mo 2
             >;
